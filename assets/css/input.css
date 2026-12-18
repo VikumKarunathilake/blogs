@@ -8,7 +8,7 @@
   }
 
   body {
-    @apply bg-paper text-ink antialiased dark:bg-[#121713] dark:text-[#edf2ec];
+    @apply bg-paper text-ink antialiased dark:bg-[#0a0a0a] dark:text-[#fafafa];
   }
 
   @media (prefers-reduced-motion: reduce) {

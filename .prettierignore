@@ -1,10 +1,5 @@
-_site/
-.jekyll-cache/
-vendor/
-
-Gemfile.lock
+node_modules/
+dist/
+src/generated/
 package-lock.json
-_includes/
-_layouts/
-*.md
-*.html
+assets/css/style.css

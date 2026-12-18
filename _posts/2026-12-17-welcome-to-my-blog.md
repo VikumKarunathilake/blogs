@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Welcome to My Blog"
 date: 2026-12-17 23:44:06 +0000
 categories: [general]

@@ -1,4 +1,4 @@
-name: Deploy Jekyll site to Pages
+name: Deploy React site to Pages
 
 on:
   push:
@@ -21,23 +21,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.2"
-          bundler-cache: true
-
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           cache: npm
 
-      - name: Install Tailwind dependencies
+      - name: Install dependencies
         run: npm ci
-
-      - name: Build Tailwind CSS
-        run: npm run build
 
       - name: Setup Pages
         id: pages
@@ -45,13 +36,15 @@ jobs:
         with:
           enablement: true
 
-      - name: Build with Jekyll
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+      - name: Build React site
+        run: npm run build
         env:
-          JEKYLL_ENV: production
+          VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
 
   deploy:
     environment:

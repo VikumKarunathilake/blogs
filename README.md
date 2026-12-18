@@ -1,15 +1,24 @@
 # Vikum's Blog
 
-A Jekyll blog published with GitHub Pages at
-<https://VikumKarunathilake.github.io/blogs>.
+A React, TypeScript, and Tailwind blog published as a prerendered static site to
+GitHub Pages at <https://VikumKarunathilake.github.io/blogs>.
 
-## Tailwind CSS
+## Development
 
-Install dependencies and rebuild the stylesheet after template or utility changes:
+Use Node.js 24 or later. Install dependencies and start the Vite development server:
 
 ```sh
-npm install
+npm ci
+npm run dev
+```
+
+## Production build
+
+The build reads the Markdown files in `about.md`, `index.md`, and `_posts/`,
+then generates static, prerendered pages in `dist/`:
+
+```sh
 npm run build
 ```
 
-Use `npm run dev` to watch for changes while developing.
+Use `npm run preview` to serve the production build locally.

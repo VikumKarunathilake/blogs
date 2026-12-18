@@ -22,7 +22,7 @@ function PostCard({ post }: { post: BlogPost }) {
               </Badge>
             )}
           </div>
-          <h3 className="mt-[54px] text-balance font-serif text-[34px] leading-[1.05] max-md:mt-[42px] max-md:text-[30px]">
+          <h3 className="mt-[54px] text-balance text-[34px] leading-[1.05] max-md:mt-[42px] max-md:text-[30px]">
             {post.title}
           </h3>
           <p className="mt-3 text-pretty leading-[1.65] text-[#71717a] dark:text-[#a1a1aa]">
@@ -51,7 +51,7 @@ export function HomePage({ content }: { content: SiteContent }) {
             <p className="mb-[18px] text-xs font-bold uppercase tracking-[0.14em] text-accent dark:text-[#e4e4e7]">
               Software · Technology · Learning
             </p>
-            <h1 className="m-0 max-w-[760px] text-balance font-serif text-[clamp(52px,7vw,82px)] leading-[0.98] max-md:text-[clamp(46px,15vw,64px)]">
+            <h1 className="m-0 max-w-[760px] text-balance text-[clamp(52px,7vw,82px)] leading-[0.98] max-md:text-[clamp(46px,15vw,64px)]">
               Ideas, lessons, and notes from the craft.
             </h1>
             <p className="mt-7 max-w-[590px] text-pretty text-lg leading-[1.7] text-[#71717a] max-md:text-base dark:text-[#a1a1aa]">
@@ -65,7 +65,7 @@ export function HomePage({ content }: { content: SiteContent }) {
             <span className="text-[13px] text-[#71717a] dark:text-[#a1a1aa]">
               Latest thinking
             </span>
-            <strong className="max-w-[180px] font-serif text-[25px] leading-[1.15]">
+            <strong className="max-w-[180px] text-[25px] leading-[1.15]">
               One useful idea at a time.
             </strong>
           </div>

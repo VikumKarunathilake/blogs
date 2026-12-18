@@ -9,12 +9,12 @@ export function AboutPage({ content }: { content: SiteContent }) {
           <p className="mb-[18px] text-xs font-bold uppercase tracking-[0.14em] text-accent dark:text-[#e4e4e7]">
             Vikum's Blog
           </p>
-          <h1 className="m-0 text-balance font-serif text-[clamp(48px,8vw,78px)] leading-[0.98] max-md:text-[48px]">
+          <h1 className="m-0 text-balance text-[clamp(48px,8vw,78px)] leading-[0.98] max-md:text-[48px]">
             {content.aboutTitle}
           </h1>
         </header>
         <div
-          className="mb-[100px] mt-[58px] font-serif text-[21px] leading-[1.75] max-md:mt-[42px] max-md:mb-[72px] max-md:text-[19px] [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-4 dark:[&_a]:text-[#e4e4e7] [&_blockquote]:my-9 [&_blockquote]:border-l-[3px] [&_blockquote]:border-accent [&_blockquote]:py-2 [&_blockquote]:pl-7 [&_blockquote]:text-[#71717a] dark:[&_blockquote]:border-[#e4e4e7] dark:[&_blockquote]:text-[#a1a1aa] [&_code]:rounded-[5px] [&_code]:bg-[#f4f4f5] [&_code]:px-[6px] [&_code]:py-[3px] [&_code]:font-mono [&_code]:text-[0.82em] dark:[&_code]:bg-[#18181b] [&_h2]:mb-[14px] [&_h2]:mt-[42px] [&_h2]:text-[38px] [&_h2]:leading-[1.15] [&_h3]:mb-[14px] [&_h3]:mt-[42px] [&_h3]:text-[29px] [&_h3]:leading-[1.15] [&_li]:mb-2 [&_ol]:pl-6 [&_p]:mb-6 [&_p]:text-pretty [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-[#f4f4f5] [&_pre]:p-5 dark:[&_pre]:bg-[#18181b] [&_pre_code]:p-0 [&_ul]:pl-6"
+          className="mb-[100px] mt-[58px] text-[21px] leading-[1.75] max-md:mt-[42px] max-md:mb-[72px] max-md:text-[19px] [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-4 dark:[&_a]:text-[#e4e4e7] [&_blockquote]:my-9 [&_blockquote]:border-l-[3px] [&_blockquote]:border-accent [&_blockquote]:py-2 [&_blockquote]:pl-7 [&_blockquote]:text-[#71717a] dark:[&_blockquote]:border-[#e4e4e7] dark:[&_blockquote]:text-[#a1a1aa] [&_code]:rounded-[5px] [&_code]:bg-[#f4f4f5] [&_code]:px-[6px] [&_code]:py-[3px] [&_code]:font-mono [&_code]:text-[0.82em] dark:[&_code]:bg-[#18181b] [&_h2]:mb-[14px] [&_h2]:mt-[42px] [&_h2]:text-[38px] [&_h2]:leading-[1.15] [&_h3]:mb-[14px] [&_h3]:mt-[42px] [&_h3]:text-[29px] [&_h3]:leading-[1.15] [&_li]:mb-2 [&_ol]:pl-6 [&_p]:mb-6 [&_p]:text-pretty [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-[#f4f4f5] [&_pre]:p-5 dark:[&_pre]:bg-[#18181b] [&_pre_code]:p-0 [&_ul]:pl-6"
           dangerouslySetInnerHTML={{ __html: content.aboutHtml }}
         />
       </div>
@@ -88,7 +88,7 @@ export function PostPage({
               {post.categories.join(" · ")}
             </p>
           )}
-          <h1 className="m-0 text-balance font-serif text-[clamp(48px,8vw,78px)] leading-[0.98] max-md:text-[48px]">
+          <h1 className="m-0 text-balance text-[clamp(48px,8vw,78px)] leading-[0.98] max-md:text-[48px]">
             {post.title}
           </h1>
           <div className="mt-6 flex gap-2 text-sm text-[#71717a] dark:text-[#a1a1aa]">
@@ -101,7 +101,7 @@ export function PostPage({
 
       <div className="mx-auto w-[calc(100%-48px)] max-w-[720px] max-md:w-[calc(100%-32px)]">
         <div
-          className="my-[58px] mb-[100px] font-serif text-[21px] leading-[1.75] max-md:my-[42px] max-md:mb-[72px] max-md:text-[19px] [&_a]:text-accent [&_a]:underline [&_a]:decoration-from-font [&_a]:underline-offset-4 dark:[&_a]:text-[#e4e4e7] [&_blockquote]:my-9 [&_blockquote]:border-l-[3px] [&_blockquote]:border-accent [&_blockquote]:py-2 [&_blockquote]:pl-7 [&_blockquote]:text-[#71717a] dark:[&_blockquote]:border-[#e4e4e7] dark:[&_blockquote]:text-[#a1a1aa] [&_code]:rounded-[5px] [&_code]:bg-[#f4f4f5] [&_code]:px-[6px] [&_code]:py-[3px] [&_code]:font-mono [&_code]:text-[0.82em] dark:[&_code]:bg-[#18181b] [&_h2]:mb-[14px] [&_h2]:mt-[42px] [&_h2]:text-[38px] [&_h2]:leading-[1.15] [&_h3]:mb-[14px] [&_h3]:mt-[42px] [&_h3]:text-[29px] [&_h3]:leading-[1.15] [&_li]:mb-2 [&_ol]:pl-6 [&_p]:mb-6 [&_p]:text-pretty [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-[#f4f4f5] [&_pre]:p-5 dark:[&_pre]:bg-[#18181b] [&_pre_code]:p-0 [&_ul]:pl-6"
+          className="my-[58px] mb-[100px] text-[21px] leading-[1.75] max-md:my-[42px] max-md:mb-[72px] max-md:text-[19px] [&_a]:text-accent [&_a]:underline [&_a]:decoration-from-font [&_a]:underline-offset-4 dark:[&_a]:text-[#e4e4e7] [&_blockquote]:my-9 [&_blockquote]:border-l-[3px] [&_blockquote]:border-accent [&_blockquote]:py-2 [&_blockquote]:pl-7 [&_blockquote]:text-[#71717a] dark:[&_blockquote]:border-[#e4e4e7] dark:[&_blockquote]:text-[#a1a1aa] [&_code]:rounded-[5px] [&_code]:bg-[#f4f4f5] [&_code]:px-[6px] [&_code]:py-[3px] [&_code]:font-mono [&_code]:text-[0.82em] dark:[&_code]:bg-[#18181b] [&_h2]:mb-[14px] [&_h2]:mt-[42px] [&_h2]:text-[38px] [&_h2]:leading-[1.15] [&_h3]:mb-[14px] [&_h3]:mt-[42px] [&_h3]:text-[29px] [&_h3]:leading-[1.15] [&_li]:mb-2 [&_ol]:pl-6 [&_p]:mb-6 [&_p]:text-pretty [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-[#f4f4f5] [&_pre]:p-5 dark:[&_pre]:bg-[#18181b] [&_pre_code]:p-0 [&_ul]:pl-6"
           dangerouslySetInnerHTML={{ __html: post.contentHtml }}
         />
         <PostNavigation currentPost={post} posts={posts} />
@@ -118,11 +118,11 @@ export function NotFoundPage() {
           <p className="mb-[18px] text-xs font-bold uppercase tracking-[0.14em] text-accent dark:text-[#e4e4e7]">
             404 · Page not found
           </p>
-          <h1 className="m-0 text-balance font-serif text-[clamp(48px,8vw,78px)] leading-[0.98] max-md:text-[48px]">
+          <h1 className="m-0 text-balance text-[clamp(48px,8vw,78px)] leading-[0.98] max-md:text-[48px]">
             This page wandered off.
           </h1>
         </header>
-        <p className="mb-[100px] mt-[58px] font-serif text-[21px] leading-[1.75] text-pretty max-md:mt-[42px] max-md:mb-[72px] max-md:text-[19px]">
+        <p className="mb-[100px] mt-[58px] text-[21px] leading-[1.75] text-pretty max-md:mt-[42px] max-md:mb-[72px] max-md:text-[19px]">
           The address may be incorrect, or the article may have moved.{" "}
           <a
             className="text-accent underline underline-offset-4 dark:text-[#e4e4e7]"

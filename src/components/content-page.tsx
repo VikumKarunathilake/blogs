@@ -12,6 +12,14 @@ export function AboutPage({ content }: { content: SiteContent }) {
           <h1 className="m-0 text-balance text-[clamp(48px,8vw,78px)] leading-[0.98] max-md:text-[48px]">
             {content.aboutTitle}
           </h1>
+          {content.aboutDate && (
+            <time
+              className="mt-6 block text-sm text-[#71717a] dark:text-[#a1a1aa]"
+              dateTime={content.aboutDate}
+            >
+              {displayDate(content.aboutDate)}
+            </time>
+          )}
         </header>
         <div
           className="mb-[100px] mt-[58px] text-[21px] leading-[1.75] max-md:mt-[42px] max-md:mb-[72px] max-md:text-[19px] [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-4 dark:[&_a]:text-[#e4e4e7] [&_blockquote]:my-9 [&_blockquote]:border-l-[3px] [&_blockquote]:border-accent [&_blockquote]:py-2 [&_blockquote]:pl-7 [&_blockquote]:text-[#71717a] dark:[&_blockquote]:border-[#e4e4e7] dark:[&_blockquote]:text-[#a1a1aa] [&_code]:rounded-[5px] [&_code]:bg-[#f4f4f5] [&_code]:px-[6px] [&_code]:py-[3px] [&_code]:font-mono [&_code]:text-[0.82em] dark:[&_code]:bg-[#18181b] [&_h2]:mb-[14px] [&_h2]:mt-[42px] [&_h2]:text-[38px] [&_h2]:leading-[1.15] [&_h3]:mb-[14px] [&_h3]:mt-[42px] [&_h3]:text-[29px] [&_h3]:leading-[1.15] [&_li]:mb-2 [&_ol]:pl-6 [&_p]:mb-6 [&_p]:text-pretty [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-[#f4f4f5] [&_pre]:p-5 dark:[&_pre]:bg-[#18181b] [&_pre_code]:p-0 [&_ul]:pl-6"

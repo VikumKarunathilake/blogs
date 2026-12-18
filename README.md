@@ -1,7 +1,7 @@
 # Vikum's Blog
 
 A React, TypeScript, and Tailwind blog published as a prerendered static site to
-GitHub Pages at <https://VikumKarunathilake.github.io/blogs>.
+GitHub Pages at <https://vikumkarunathilake.github.io/blogs>.
 
 ## Development
 

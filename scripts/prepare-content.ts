@@ -91,11 +91,23 @@ async function loadPost(fileName: string): Promise<BlogPost> {
 
 async function loadMarkdown(fileName: string): Promise<{
   title: string;
+  date: string;
   content: string;
 }> {
   const parsed = matter(await readFile(path.join(root, fileName), "utf8"));
+  const sourceDate = parsed.data.date;
+  const date =
+    sourceDate instanceof Date
+      ? sourceDate
+      : new Date(String(sourceDate ?? ""));
+
+  if (fileName === "about.md" && Number.isNaN(date.getTime())) {
+    throw new Error(`Invalid date in ${fileName}`);
+  }
+
   return {
     title: typeof parsed.data.title === "string" ? parsed.data.title : "",
+    date: Number.isNaN(date.getTime()) ? "" : date.toISOString(),
     content: parsed.content.trim(),
   };
 }
@@ -114,6 +126,7 @@ async function main(): Promise<void> {
     year: new Date().getFullYear(),
     homeIntro: htmlToText(markdown.render(home.content)),
     aboutTitle: about.title || "About",
+    aboutDate: about.date,
     aboutHtml: markdown.render(about.content),
     posts,
   };

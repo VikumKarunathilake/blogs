@@ -14,6 +14,7 @@ export interface SiteContent {
   year: number;
   homeIntro: string;
   aboutTitle: string;
+  aboutDate: string;
   aboutHtml: string;
   posts: BlogPost[];
 }

@@ -2,63 +2,63 @@
 layout: default
 ---
 
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">Software · Technology · Learning</p>
-      <h1>Ideas, lessons, and notes from the craft.</h1>
-      <p class="hero-intro">{{ content | strip_html | strip_newlines }}</p>
+<section class="flex min-h-[430px] items-center border-b border-[#dce2dc] bg-[radial-gradient(circle_at_85%_20%,#dce8df,transparent_24rem)] max-md:min-h-0 dark:border-[#303a33] dark:bg-[radial-gradient(circle_at_85%_20%,#26382d,transparent_24rem)]">
+  <div class="mx-auto grid w-[calc(100%-48px)] max-w-[1120px] grid-cols-[minmax(0,2fr)_minmax(220px,1fr)] items-end gap-16 py-20 max-md:w-[calc(100%-32px)] max-md:grid-cols-1 max-md:gap-[38px] max-md:py-[58px]">
+    <div>
+      <p class="mb-[18px] text-xs font-bold uppercase tracking-[0.14em] text-leaf dark:text-[#a6c7ae]">Software · Technology · Learning</p>
+      <h1 class="m-0 max-w-[760px] font-serif text-[clamp(52px,7vw,82px)] leading-[0.98] tracking-[-0.04em] max-md:text-[clamp(46px,15vw,64px)]">Ideas, lessons, and notes from the craft.</h1>
+      <p class="mt-7 max-w-[590px] text-lg leading-[1.7] text-[#68736c] max-md:text-base dark:text-[#adb7af]">{{ content | strip_html | strip_newlines }}</p>
     </div>
-    <div class="hero-aside" aria-label="Blog introduction">
-      <span>Latest thinking</span>
-      <strong>One useful idea at a time.</strong>
+    <div class="flex min-h-[150px] flex-col justify-between border-l border-[#dce2dc] p-[22px] max-md:min-h-[110px] dark:border-[#303a33]" aria-label="Blog introduction">
+      <span class="text-[13px] text-[#68736c] dark:text-[#adb7af]">Latest thinking</span>
+      <strong class="max-w-[180px] font-serif text-[25px] leading-[1.15]">One useful idea at a time.</strong>
     </div>
   </div>
 </section>
 
-<section class="post-section" aria-labelledby="latest-writing">
-  <div class="container">
-    <div class="section-heading">
-      <h2 id="latest-writing">Latest writing</h2>
-      <span
+<section class="py-[84px] pb-[100px] max-md:py-[58px] max-md:pb-[72px]" aria-labelledby="latest-writing">
+  <div class="mx-auto w-[calc(100%-48px)] max-w-[1120px] max-md:w-[calc(100%-32px)]">
+    <div class="mb-7 flex items-baseline justify-between border-b border-[#dce2dc] pb-4 dark:border-[#303a33]">
+      <h2 class="m-0 text-[19px] font-bold tracking-tight" id="latest-writing">Latest writing</h2>
+      <span class="text-[13px] text-[#68736c] dark:text-[#adb7af]"
         >{{ site.posts | size }} {% if site.posts.size == 1 %}post{% else
         %}posts{% endif %}</span
       >
     </div>
 
     {% if site.posts.size > 0 %}
-    <div class="post-grid">
+    <div class="grid grid-cols-2 gap-5 max-md:grid-cols-1">
       {% for post in site.posts %}
-      <article class="post-card">
+      <article class="group overflow-hidden rounded-[18px] border border-[#dce2dc] bg-white transition duration-180 hover:-translate-y-1 hover:border-leaf hover:shadow-[0_18px_50px_rgba(27,49,37,.08)] dark:border-[#303a33] dark:bg-[#19201b] dark:hover:border-[#a6c7ae] dark:hover:shadow-[0_18px_50px_rgba(0,0,0,.22)]">
         <a
-          class="post-card-link"
+          class="flex min-h-[330px] flex-col p-8 no-underline max-md:min-h-[290px] max-md:p-[26px]"
           href="{{ post.url | relative_url }}"
           aria-label="Read {{ post.title }}"
         >
-          <div class="post-card-meta">
+          <div class="flex justify-between text-xs text-[#68736c] dark:text-[#adb7af]">
             <time datetime="{{ post.date | date_to_xmlschema }}"
               >{{ post.date | date: "%B %-d, %Y" }}</time
             >
             {% if post.categories.size > 0 %}
-            <span>{{ post.categories | first | capitalize }}</span>
+            <span class="font-bold uppercase tracking-[0.08em] text-leaf dark:text-[#a6c7ae]">{{ post.categories | first | capitalize }}</span>
             {% endif %}
           </div>
-          <h3>{{ post.title }}</h3>
-          <p>
+          <h3 class="mt-[54px] mb-[14px] font-serif text-[34px] leading-[1.05] tracking-[-0.025em] max-md:mt-[42px] max-md:text-[30px]">{{ post.title }}</h3>
+          <p class="m-0 leading-[1.65] text-[#68736c] dark:text-[#adb7af]">
             {{ post.excerpt | default: post.content | strip_html | truncate: 145
             }}
           </p>
-          <span class="read-link"
-            >Read article <span aria-hidden="true">&rarr;</span></span
+          <span class="mt-auto pt-7 text-sm font-bold text-leaf dark:text-[#a6c7ae]"
+            >Read article <span class="ml-1 inline-block transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span></span
           >
         </a>
       </article>
       {% endfor %}
     </div>
     {% else %}
-    <div class="empty-state">
-      <h3>New notes are on the way.</h3>
-      <p>Check back soon for fresh writing.</p>
+    <div class="rounded-[18px] border border-dashed border-[#dce2dc] p-[60px] text-center dark:border-[#303a33]">
+      <h3 class="mb-2 mt-0">New notes are on the way.</h3>
+      <p class="m-0 text-[#68736c] dark:text-[#adb7af]">Check back soon for fresh writing.</p>
     </div>
     {% endif %}
   </div>

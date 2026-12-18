@@ -2,15 +2,15 @@
 layout: default
 ---
 
-<article class="post-shell">
-  <header class="post-header">
-    <div class="container narrow">
-      <a class="back-link" href="{{ '/' | relative_url }}"
+<article>
+  <header class="border-b border-[#dce2dc] bg-[radial-gradient(circle_at_80%_20%,#dce8df,transparent_22rem)] pb-[54px] pt-[62px] max-md:pt-[42px] dark:border-[#303a33] dark:bg-[radial-gradient(circle_at_80%_20%,#26382d,transparent_22rem)]">
+    <div class="mx-auto w-[calc(100%-48px)] max-w-[720px] max-md:w-[calc(100%-32px)]">
+      <a class="mb-[52px] inline-flex gap-2 text-[13px] font-semibold text-[#68736c] no-underline hover:text-ink max-md:mb-[38px] dark:text-[#adb7af] dark:hover:text-[#edf2ec]" href="{{ '/' | relative_url }}"
         ><span aria-hidden="true">&larr;</span> All writing</a
       >
-      <p class="eyebrow">{{ page.categories | join: ' · ' }}</p>
-      <h1>{{ page.title }}</h1>
-      <div class="post-byline">
+      <p class="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-leaf dark:text-[#a6c7ae]">{{ page.categories | join: ' · ' }}</p>
+      <h1 class="m-0 font-serif text-[clamp(48px,8vw,78px)] leading-[0.98] tracking-[-0.04em] max-md:text-[48px]">{{ page.title }}</h1>
+      <div class="mt-6 flex gap-2 text-sm text-[#68736c] dark:text-[#adb7af]">
         <span>{{ site.author.name }}</span>
         <span aria-hidden="true">·</span>
         <time datetime="{{ page.date | date_to_xmlschema }}"
@@ -20,16 +20,16 @@ layout: default
     </div>
   </header>
 
-  <div class="container narrow">
-    <div class="prose">{{ content }}</div>
-    <nav class="post-navigation" aria-label="Post navigation">
+  <div class="mx-auto w-[calc(100%-48px)] max-w-[720px] max-md:w-[calc(100%-32px)]">
+    <div class="my-[58px] mb-[100px] font-serif text-[21px] leading-[1.75] max-md:my-[42px] max-md:mb-[72px] max-md:text-[19px] [&_h2]:mb-[14px] [&_h2]:mt-[42px] [&_h2]:text-[38px] [&_h2]:leading-[1.15] [&_h3]:mb-[14px] [&_h3]:mt-[42px] [&_h3]:text-[29px] [&_h3]:leading-[1.15] [&_p]:mb-6 [&_a]:text-leaf [&_a]:underline [&_a]:decoration-from-font [&_a]:underline-offset-4 dark:[&_a]:text-[#a6c7ae] [&_ul]:pl-6 [&_ol]:pl-6 [&_li]:mb-2 [&_blockquote]:my-9 [&_blockquote]:border-l-[3px] [&_blockquote]:border-leaf [&_blockquote]:py-2 [&_blockquote]:pl-7 [&_blockquote]:text-[#68736c] dark:[&_blockquote]:text-[#adb7af] [&_code]:rounded-[5px] [&_code]:bg-[#edf0e9] [&_code]:px-[6px] [&_code]:py-[3px] [&_code]:font-mono [&_code]:text-[0.82em] dark:[&_code]:bg-[#202920] [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-[#edf0e9] [&_pre]:p-5 dark:[&_pre]:bg-[#202920] [&_pre_code]:p-0">{{ content }}</div>
+    <nav class="mb-[100px] mt-12 grid grid-cols-2 gap-4 border-t border-[#dce2dc] pt-6 max-md:grid-cols-1 dark:border-[#303a33]" aria-label="Post navigation">
       {% if page.previous.url %}
-      <a href="{{ page.previous.url | relative_url }}"
-        ><span>Previous</span>{{ page.previous.title }}</a
+      <a class="flex flex-col gap-2 no-underline font-bold" href="{{ page.previous.url | relative_url }}"
+        ><span class="text-xs uppercase tracking-[0.08em] text-[#68736c] dark:text-[#adb7af]">Previous</span>{{ page.previous.title }}</a
       >
       {% endif %} {% if page.next.url %}
-      <a class="next-post" href="{{ page.next.url | relative_url }}"
-        ><span>Next</span>{{ page.next.title }}</a
+      <a class="col-start-2 flex flex-col gap-2 text-right no-underline font-bold max-md:col-start-1 max-md:text-left" href="{{ page.next.url | relative_url }}"
+        ><span class="text-xs uppercase tracking-[0.08em] text-[#68736c] dark:text-[#adb7af]">Next</span>{{ page.next.title }}</a
       >
       {% endif %}
     </nav>

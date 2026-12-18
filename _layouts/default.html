@@ -3,8 +3,8 @@
   <head>
     {% include head.html %}
   </head>
-  <body id="top">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+  <body id="top" class="min-h-screen bg-paper text-ink antialiased dark:bg-[#121713] dark:text-[#edf2ec]">
+    <a class="fixed left-3 top-3 z-[100] -translate-y-24 rounded-lg bg-ink px-4 py-3 text-sm font-semibold text-paper transition-transform focus:translate-y-0 dark:bg-[#edf2ec] dark:text-[#121713]" href="#main-content">Skip to main content</a>
     {% include header.html %}
     <main id="main-content">{{ content }}</main>
     {% include footer.html %}
@@ -15,11 +15,11 @@
         "(prefers-color-scheme: dark)",
       ).matches;
       if (storedTheme === "dark" || (!storedTheme && prefersDark))
-        root.dataset.theme = "dark";
+        root.classList.add("dark");
 
       const themeToggle = document.querySelector(".theme-toggle");
       const updateThemeLabel = () => {
-        const isDark = root.dataset.theme === "dark";
+        const isDark = root.classList.contains("dark");
         themeToggle?.setAttribute(
           "aria-label",
           isDark ? "Switch to light theme" : "Switch to dark theme",
@@ -27,8 +27,8 @@
       };
       updateThemeLabel();
       themeToggle?.addEventListener("click", () => {
-        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-        localStorage.setItem("theme", root.dataset.theme);
+        root.classList.toggle("dark");
+        localStorage.setItem("theme", root.classList.contains("dark") ? "dark" : "light");
         updateThemeLabel();
       });
 
@@ -37,7 +37,8 @@
       menuToggle?.addEventListener("click", () => {
         const open = menuToggle.getAttribute("aria-expanded") === "true";
         menuToggle.setAttribute("aria-expanded", String(!open));
-        nav.classList.toggle("is-open", !open);
+        nav?.classList.toggle("hidden", open);
+        nav?.classList.toggle("grid", !open);
       });
     </script>
   </body>

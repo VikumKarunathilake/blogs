@@ -1,0 +1,65 @@
+---
+layout: default
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Software · Technology · Learning</p>
+      <h1>Ideas, lessons, and notes from the craft.</h1>
+      <p class="hero-intro">{{ content | strip_html | strip_newlines }}</p>
+    </div>
+    <div class="hero-aside" aria-label="Blog introduction">
+      <span>Latest thinking</span>
+      <strong>One useful idea at a time.</strong>
+    </div>
+  </div>
+</section>
+
+<section class="post-section" aria-labelledby="latest-writing">
+  <div class="container">
+    <div class="section-heading">
+      <h2 id="latest-writing">Latest writing</h2>
+      <span
+        >{{ site.posts | size }} {% if site.posts.size == 1 %}post{% else
+        %}posts{% endif %}</span
+      >
+    </div>
+
+    {% if site.posts.size > 0 %}
+    <div class="post-grid">
+      {% for post in site.posts %}
+      <article class="post-card">
+        <a
+          class="post-card-link"
+          href="{{ post.url | relative_url }}"
+          aria-label="Read {{ post.title }}"
+        >
+          <div class="post-card-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}"
+              >{{ post.date | date: "%B %-d, %Y" }}</time
+            >
+            {% if post.categories.size > 0 %}
+            <span>{{ post.categories | first | capitalize }}</span>
+            {% endif %}
+          </div>
+          <h3>{{ post.title }}</h3>
+          <p>
+            {{ post.excerpt | default: post.content | strip_html | truncate: 145
+            }}
+          </p>
+          <span class="read-link"
+            >Read article <span aria-hidden="true">&rarr;</span></span
+          >
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <h3>New notes are on the way.</h3>
+      <p>Check back soon for fresh writing.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>

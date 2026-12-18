@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {% include head.html %}
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    {% include header.html %}
+    <main id="main-content">{{ content }}</main>
+    {% include footer.html %}
+    <script>
+      const root = document.documentElement;
+      const storedTheme = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches;
+      if (storedTheme === "dark" || (!storedTheme && prefersDark))
+        root.dataset.theme = "dark";
+
+      const themeToggle = document.querySelector(".theme-toggle");
+      const updateThemeLabel = () => {
+        const isDark = root.dataset.theme === "dark";
+        themeToggle?.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light theme" : "Switch to dark theme",
+        );
+      };
+      updateThemeLabel();
+      themeToggle?.addEventListener("click", () => {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        localStorage.setItem("theme", root.dataset.theme);
+        updateThemeLabel();
+      });
+
+      const menuToggle = document.querySelector(".menu-toggle");
+      const nav = document.querySelector(".nav-links");
+      menuToggle?.addEventListener("click", () => {
+        const open = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!open));
+        nav.classList.toggle("is-open", !open);
+      });
+    </script>
+  </body>
+</html>

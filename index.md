@@ -3,4 +3,4 @@ layout: home
 title: Home
 ---
 
-Welcome to my blog. I write about software development, tools, and things I learn along the way.
+Welcome to my corner of the web for practical writing about software development, tools, and the lessons discovered along the way.

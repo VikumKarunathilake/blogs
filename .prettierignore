@@ -1,0 +1,10 @@
+_site/
+.jekyll-cache/
+vendor/
+
+Gemfile.lock
+package-lock.json
+_includes/
+_layouts/
+*.md
+*.html

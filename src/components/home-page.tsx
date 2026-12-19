@@ -34,7 +34,7 @@ function PostCard({ post, index }: { post: BlogPost; index: number }) {
       </CardHeader>
       <CardFooter className="post-card-footer">
         <a href={siteHref(post.url)} aria-label={`Read ${post.title}`}>
-          Read article <ArrowRight aria-hidden="true" />
+          Read note <ArrowRight aria-hidden="true" />
         </a>
       </CardFooter>
     </Card>
@@ -49,37 +49,21 @@ export function HomePage({ content }: { content: SiteContent }) {
       <section className="hero-section" aria-label="Introduction">
         <div className="hero-copy">
           <p className="eyebrow">
-            <Sparkles aria-hidden="true" /> A notebook for curious builders
+            <Sparkles aria-hidden="true" /> A personal notebook
           </p>
           <h1>
-            Thoughtful notes for <span>better software.</span>
+            Thoughts worth <span>remembering.</span>
           </h1>
           <p className="hero-description">{content.homeIntro}</p>
           <div className="hero-actions">
             <Button render={<a href="#latest-writing" />} size="lg">
-              Explore the writing <ArrowDownRight data-icon="inline-end" />
+              Explore the notes <ArrowDownRight data-icon="inline-end" />
             </Button>
             <a className="text-link" href={siteHref("/about/")}>
               A little about me <ArrowRight aria-hidden="true" />
             </a>
           </div>
         </div>
-        <Card className="hero-note">
-          <CardHeader>
-            <div className="note-mark">
-              <BookOpen aria-hidden="true" />
-            </div>
-            <p className="eyebrow">The idea behind this space</p>
-            <CardTitle>Make the complicated feel clear.</CardTitle>
-            <CardDescription>
-              Practical thinking on software, tools, and the craft of building
-              things well.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <span className="note-coordinate">SRI LANKA · SOFTWARE NOTES</span>
-          </CardContent>
-        </Card>
         <span className="hero-orbit orbit-one" aria-hidden="true" />
         <span className="hero-orbit orbit-two" aria-hidden="true" />
       </section>
@@ -93,7 +77,7 @@ export function HomePage({ content }: { content: SiteContent }) {
           <div>
             <p className="eyebrow">From the notebook</p>
             <h2 id="latest-heading">
-              Latest writing<span className="heading-period">.</span>
+              Latest notes<span className="heading-period">.</span>
             </h2>
           </div>
           <p className="post-count">

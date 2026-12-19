@@ -66,7 +66,7 @@ export function PostPage({
       <header className="article-header">
         <p>
           <a className="back-link" href={siteHref("/")}>
-            <ArrowLeft aria-hidden="true" /> All writing
+            <ArrowLeft aria-hidden="true" /> All notes
           </a>
         </p>
         {post.categories.length > 0 && (
@@ -94,8 +94,8 @@ export function NotFoundPage() {
       <h1>404 · Page not found</h1>
       <p>This page wandered off.</p>
       <p>
-        The address may be incorrect, or the article may have moved.{" "}
-        <a href={siteHref("/")}>Return to all writing</a>
+        The address may be incorrect, or the note may have moved.{" "}
+        <a href={siteHref("/")}>Return to all notes</a>
       </p>
     </section>
   );

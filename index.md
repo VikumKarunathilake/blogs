@@ -2,4 +2,4 @@
 title: Home
 ---
 
-Welcome to my corner of the web for practical writing about software development, tools, and the lessons discovered along the way.
+Welcome to my personal notebook: a collection of thoughts, observations, lessons, and things I want to remember.

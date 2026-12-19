@@ -34,7 +34,7 @@ export function SiteHeader({
           href={siteHref("/")}
           aria-current={activePath === "/" ? "page" : undefined}
         >
-          Writing
+          Notes
         </a>
         <a
           href={siteHref("/about/")}

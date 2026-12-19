@@ -32,10 +32,15 @@ export function App({ initialPath = "/" }: AppProps) {
 
   return (
     <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
-      <div id="top">
-        <a href="#main-content">Skip to main content</a>
+      <div id="top" className="flex min-h-screen flex-col">
+        <a
+          href="#main-content"
+          className="absolute left-4 top-[-4rem] z-10 px-4 py-[0.7rem] bg-primary text-primary-foreground focus:top-4"
+        >
+          Skip to main content
+        </a>
         <SiteHeader title={content.title} currentPath={initialPath} />
-        <main id="main-content">
+        <main id="main-content" className="flex-1">
           {page === "home" ? (
             <HomePage content={content} />
           ) : page === "about" ? (

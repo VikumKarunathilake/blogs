@@ -2,6 +2,7 @@ import { readdir, readFile, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
+import hljs from "highlight.js/lib/common";
 import MarkdownIt from "markdown-it";
 import type { BlogPost, SiteContent } from "../src/content-types.ts";
 import { siteConfig } from "../src/site-config.ts";
@@ -11,6 +12,12 @@ const markdown = new MarkdownIt({
   html: false,
   linkify: true,
   typographer: true,
+  highlight(code, language) {
+    if (!language || !hljs.getLanguage(language)) {
+      return "";
+    }
+    return hljs.highlight(code, { language }).value;
+  },
 });
 
 function requiredString(

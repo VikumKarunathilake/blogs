@@ -8,6 +8,11 @@ import tailwindcss from "@tailwindcss/vite";
 const base = process.env.VITE_BASE_PATH ?? "/blogs/";
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const postsDirectory = path.join(projectRoot, "_posts");
+const contentPreparationScript = path.join(
+  projectRoot,
+  "scripts",
+  "prepare-content.ts",
+);
 const markdownPages = new Set([
   path.join(projectRoot, "about.md"),
   path.join(projectRoot, "index.md"),
@@ -21,14 +26,18 @@ function refreshMarkdownContent(): Plugin {
       const isPost =
         changedFile.startsWith(`${postsDirectory}${path.sep}`) &&
         changedFile.endsWith(".md");
-      if (!isPost && !markdownPages.has(changedFile)) {
+      if (
+        !isPost &&
+        !markdownPages.has(changedFile) &&
+        changedFile !== contentPreparationScript
+      ) {
         return;
       }
 
       await new Promise<void>((resolve, reject) => {
         execFile(
           process.execPath,
-          [path.join(projectRoot, "scripts", "prepare-content.ts")],
+          [contentPreparationScript],
           { cwd: projectRoot },
           (error) => (error ? reject(error) : resolve()),
         );

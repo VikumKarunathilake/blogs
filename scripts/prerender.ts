@@ -49,6 +49,64 @@ function pageDescription(pathname: string, post?: BlogPost): string {
     : content.description;
 }
 
+function analyticsHeadSnippet(gaId: string): string {
+  if (!gaId) {
+    return "";
+  }
+  const safeId = escapeHtml(gaId);
+  return `    <script async src="https://www.googletagmanager.com/gtag/js?id=${safeId}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '${safeId}');
+    </script>`;
+}
+
+function structuredDataScript(
+  pathname: string,
+  canonicalUrl: string,
+  title: string,
+  description: string,
+  post?: BlogPost,
+): string {
+  const baseSchema = post
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: post.title,
+        description,
+        datePublished: post.date,
+        url: canonicalUrl,
+        author: {
+          "@type": "Person",
+          name: content.author,
+        },
+        publisher: {
+          "@type": "Person",
+          name: content.author,
+        },
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": canonicalUrl,
+        },
+      }
+    : {
+        "@context": "https://schema.org",
+        "@type": pathname === "/about/" ? "AboutPage" : "Blog",
+        name: title,
+        description,
+        url: canonicalUrl,
+        author: {
+          "@type": "Person",
+          name: content.author,
+        },
+      };
+
+  const json = JSON.stringify(baseSchema).replace(/</g, "\\u003c");
+  return `    <script type="application/ld+json">${json}</script>`;
+}
+
 function pageHtml(
   template: string,
   appMarkup: string,
@@ -59,9 +117,35 @@ function pageHtml(
   const normalizedBase = `/${basePath.replace(/^\/+|\/+$/g, "")}/`;
   const canonicalPath = `${normalizedBase.replace(/\/$/, "")}${pathname}`;
   const canonicalUrl = `${siteConfig.origin}${canonicalPath}`;
-  const title = escapeHtml(pageTitle(pathname, post));
-  const description = escapeHtml(pageDescription(pathname, post));
-  const canonical = `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`;
+  const rawTitle = pageTitle(pathname, post);
+  const rawDescription = pageDescription(pathname, post);
+  const title = escapeHtml(rawTitle);
+  const description = escapeHtml(rawDescription);
+  const safeUrl = escapeHtml(canonicalUrl);
+  const gaId =
+    process.env.VITE_GA_MEASUREMENT_ID ?? siteConfig.googleAnalyticsId ?? "";
+
+  const metaTags = [
+    `    <link rel="canonical" href="${safeUrl}" />`,
+    `    <meta property="og:type" content="${post ? "article" : "website"}" />`,
+    `    <meta property="og:title" content="${title}" />`,
+    `    <meta property="og:description" content="${description}" />`,
+    `    <meta property="og:url" content="${safeUrl}" />`,
+    `    <meta property="og:site_name" content="${escapeHtml(content.title)}" />`,
+    ...(post
+      ? [
+          `    <meta property="article:published_time" content="${escapeHtml(post.date)}" />`,
+          `    <meta property="article:author" content="${escapeHtml(content.author)}" />`,
+        ]
+      : []),
+    `    <meta name="twitter:card" content="summary" />`,
+    `    <meta name="twitter:title" content="${title}" />`,
+    `    <meta name="twitter:description" content="${description}" />`,
+    structuredDataScript(pathname, canonicalUrl, rawTitle, rawDescription, post),
+    analyticsHeadSnippet(gaId),
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   return template
     .replace('<div id="root"></div>', `<div id="root">${appMarkup}</div>`)
@@ -70,7 +154,7 @@ function pageHtml(
       /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
       `<meta name="description" content="${description}" />`,
     )
-    .replace("</head>", `${canonical}\n  </head>`);
+    .replace("</head>", `${metaTags}\n  </head>`);
 }
 
 function outputFile(pathname: string): string {
@@ -137,6 +221,17 @@ ${locations}
   await writeFile(path.join(outputDirectory, "sitemap.xml"), sitemap, "utf8");
 }
 
+async function writeRobots(): Promise<void> {
+  const basePath = process.env.VITE_BASE_PATH ?? "/blogs/";
+  const baseUrl = `${siteConfig.origin}${basePath.replace(/\/?$/, "/")}`;
+  const robots = `User-agent: *
+Allow: /
+
+Sitemap: ${baseUrl}sitemap.xml
+`;
+  await writeFile(path.join(outputDirectory, "robots.txt"), robots, "utf8");
+}
+
 try {
   const template = await readFile(
     path.join(outputDirectory, "index.html"),
@@ -166,6 +261,7 @@ try {
 
   await writeFeed();
   await writeSitemap();
+  await writeRobots();
 } finally {
   await vite.close();
 }

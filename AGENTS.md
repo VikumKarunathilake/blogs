@@ -2,7 +2,7 @@
 
 ## Project
 
-- This is a React, TypeScript, and Tailwind blog; posts are Markdown in `_posts/`.
+- This is a React and TypeScript blog; posts are Markdown in `_posts/`.
 - Treat `about.md` and the existing post in `_posts/` as tone and format references.
 - Do not edit generated files under `src/generated/`.
 

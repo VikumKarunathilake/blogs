@@ -1,111 +1,179 @@
-import { ArrowRight } from "lucide-react";
-import type { BlogPost, SiteContent } from "../content-types";
-import { displayDate, siteHref } from "../lib/site";
-import { Badge } from "./ui/badge";
-import { Card } from "./ui/card";
+import { ArrowDownRight, ArrowRight, BookOpen, Sparkles } from "lucide-react";
+import type { BlogPost, SiteContent } from "@/content-types";
+import { displayDate, siteHref } from "@/lib/site";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
-function PostCard({ post }: { post: BlogPost }) {
+function PostCard({ post, index }: { post: BlogPost; index: number }) {
   return (
-    <article>
-      <Card className="group overflow-hidden transition duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-lg dark:hover:border-[#e4e4e7]">
-        <a
-          className="flex min-h-[330px] flex-col p-8 no-underline max-md:min-h-[290px] max-md:p-[26px]"
-          href={siteHref(post.url)}
-          aria-label={`Read ${post.title}`}
-        >
-          <div className="flex items-center justify-between gap-4 text-xs text-[#71717a] dark:text-[#a1a1aa]">
-            <time dateTime={post.date}>{displayDate(post.date)}</time>
-            {post.categories[0] && (
-              <Badge variant="outline">
-                {post.categories[0].charAt(0).toUpperCase() +
-                  post.categories[0].slice(1)}
-              </Badge>
-            )}
-          </div>
-          <h3 className="mt-[54px] text-balance text-[34px] leading-[1.05] max-md:mt-[42px] max-md:text-[30px]">
-            {post.title}
-          </h3>
-          <p className="mt-3 text-pretty leading-[1.65] text-[#71717a] dark:text-[#a1a1aa]">
-            {post.excerpt}
-          </p>
-          <span className="mt-auto inline-flex items-center gap-1 pt-7 text-sm font-bold text-accent dark:text-[#e4e4e7]">
-            Read article
-            <ArrowRight
-              className="transition-transform group-hover:translate-x-1"
-              aria-hidden="true"
-              size={16}
-            />
+    <Card className="post-card">
+      <CardHeader>
+        <div className="post-meta">
+          <span className="post-index">
+            {String(index + 1).padStart(2, "0")}
           </span>
+          <time dateTime={post.date}>{displayDate(post.date)}</time>
+          {post.categories[0] && (
+            <Badge variant="secondary">{post.categories[0]}</Badge>
+          )}
+        </div>
+        <CardTitle>
+          <a className="post-title-link" href={siteHref(post.url)}>
+            {post.title}
+          </a>
+        </CardTitle>
+        <CardDescription>{post.excerpt}</CardDescription>
+      </CardHeader>
+      <CardFooter className="post-card-footer">
+        <a href={siteHref(post.url)} aria-label={`Read ${post.title}`}>
+          Read article <ArrowRight aria-hidden="true" />
         </a>
-      </Card>
-    </article>
+      </CardFooter>
+    </Card>
   );
 }
 
 export function HomePage({ content }: { content: SiteContent }) {
+  const [featured, ...posts] = content.posts;
+
   return (
-    <>
-      <section className="flex min-h-[430px] items-center border-b border-[#e4e4e7] bg-paper max-md:min-h-0 dark:border-[#27272a] dark:bg-[#0a0a0a]">
-        <div className="mx-auto grid w-[calc(100%-48px)] max-w-[1120px] grid-cols-[minmax(0,2fr)_minmax(220px,1fr)] items-end gap-16 py-20 max-md:w-[calc(100%-32px)] max-md:grid-cols-1 max-md:gap-[38px] max-md:py-[58px]">
-          <div>
-            <p className="mb-[18px] text-xs font-bold uppercase tracking-[0.14em] text-accent dark:text-[#e4e4e7]">
-              Software · Technology · Learning
-            </p>
-            <h1 className="m-0 max-w-[760px] text-balance text-[clamp(52px,7vw,82px)] leading-[0.98] max-md:text-[clamp(46px,15vw,64px)]">
-              Ideas, lessons, and notes from the craft.
-            </h1>
-            <p className="mt-7 max-w-[590px] text-pretty text-lg leading-[1.7] text-[#71717a] max-md:text-base dark:text-[#a1a1aa]">
-              {content.homeIntro}
-            </p>
-          </div>
-          <div
-            className="flex min-h-[150px] flex-col justify-between border-l border-[#e4e4e7] p-[22px] max-md:min-h-[110px] dark:border-[#27272a]"
-            aria-label="Blog introduction"
-          >
-            <span className="text-[13px] text-[#71717a] dark:text-[#a1a1aa]">
-              Latest thinking
-            </span>
-            <strong className="max-w-[180px] text-[25px] leading-[1.15]">
-              One useful idea at a time.
-            </strong>
+    <div className="page-shell home-page">
+      <section className="hero-section" aria-label="Introduction">
+        <div className="hero-copy">
+          <p className="eyebrow">
+            <Sparkles aria-hidden="true" /> A notebook for curious builders
+          </p>
+          <h1>
+            Thoughtful notes for <span>better software.</span>
+          </h1>
+          <p className="hero-description">{content.homeIntro}</p>
+          <div className="hero-actions">
+            <Button render={<a href="#latest-writing" />} size="lg">
+              Explore the writing <ArrowDownRight data-icon="inline-end" />
+            </Button>
+            <a className="text-link" href={siteHref("/about/")}>
+              A little about me <ArrowRight aria-hidden="true" />
+            </a>
           </div>
         </div>
+        <Card className="hero-note">
+          <CardHeader>
+            <div className="note-mark">
+              <BookOpen aria-hidden="true" />
+            </div>
+            <p className="eyebrow">The idea behind this space</p>
+            <CardTitle>Make the complicated feel clear.</CardTitle>
+            <CardDescription>
+              Practical thinking on software, tools, and the craft of building
+              things well.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <span className="note-coordinate">SRI LANKA · SOFTWARE NOTES</span>
+          </CardContent>
+        </Card>
+        <span className="hero-orbit orbit-one" aria-hidden="true" />
+        <span className="hero-orbit orbit-two" aria-hidden="true" />
       </section>
 
       <section
-        className="py-[84px] pb-[100px] max-md:py-[58px] max-md:pb-[72px]"
-        aria-labelledby="latest-writing"
+        className="writing-section"
+        id="latest-writing"
+        aria-labelledby="latest-heading"
       >
-        <div className="mx-auto w-[calc(100%-48px)] max-w-[1120px] max-md:w-[calc(100%-32px)]">
-          <div className="mb-7 flex items-baseline justify-between border-b border-[#e4e4e7] pb-4 dark:border-[#27272a]">
-            <h2
-              className="m-0 text-[19px] font-bold tracking-tight"
-              id="latest-writing"
-            >
-              Latest writing
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">From the notebook</p>
+            <h2 id="latest-heading">
+              Latest writing<span className="heading-period">.</span>
             </h2>
-            <span className="text-[13px] text-[#71717a] dark:text-[#a1a1aa]">
-              {content.posts.length}{" "}
-              {content.posts.length === 1 ? "post" : "posts"}
-            </span>
           </div>
-
-          {content.posts.length > 0 ? (
-            <div className="grid grid-cols-2 gap-5 max-md:grid-cols-1">
-              {content.posts.map((post) => (
-                <PostCard key={post.url} post={post} />
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-xl border border-dashed border-[#e4e4e7] p-[60px] text-center dark:border-[#27272a]">
-              <h3 className="mb-2 mt-0">New notes are on the way.</h3>
-              <p className="m-0 text-[#71717a] dark:text-[#a1a1aa]">
-                Check back soon for fresh writing.
-              </p>
-            </div>
-          )}
+          <p className="post-count">
+            {String(content.posts.length).padStart(2, "0")}{" "}
+            {content.posts.length === 1 ? "entry" : "entries"}
+          </p>
         </div>
+        {featured ? (
+          <div className="writing-grid">
+            <Card className="featured-card">
+              <CardHeader>
+                <div className="post-meta">
+                  <Badge>Featured note</Badge>
+                  <time dateTime={featured.date}>
+                    {displayDate(featured.date)}
+                  </time>
+                </div>
+                <CardTitle>
+                  <a className="post-title-link" href={siteHref(featured.url)}>
+                    {featured.title}
+                  </a>
+                </CardTitle>
+                <CardDescription>{featured.excerpt}</CardDescription>
+              </CardHeader>
+              <CardContent className="featured-bottom">
+                {featured.categories[0] && (
+                  <span className="featured-category">
+                    Filed under / {featured.categories[0]}
+                  </span>
+                )}
+                <Button
+                  render={<a href={siteHref(featured.url)} />}
+                  variant="outline"
+                >
+                  Read the note <ArrowRight data-icon="inline-end" />
+                </Button>
+              </CardContent>
+              <div className="featured-decoration" aria-hidden="true">
+                01
+              </div>
+            </Card>
+            <div className="post-list">
+              {posts.length > 0 ? (
+                posts.map((post, index) => (
+                  <PostCard key={post.url} post={post} index={index + 1} />
+                ))
+              ) : (
+                <Card className="next-note-card">
+                  <CardHeader>
+                    <Badge variant="secondary">Up next</Badge>
+                    <CardTitle>More notes are taking shape.</CardTitle>
+                    <CardDescription>
+                      New ideas will find their way here soon. Until then,
+                      explore the first entry.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <a className="text-link" href={siteHref(featured.url)}>
+                      Start reading <ArrowRight aria-hidden="true" />
+                    </a>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
+          </div>
+        ) : (
+          <Card className="empty-card">
+            <CardHeader>
+              <CardTitle>The notebook is open.</CardTitle>
+              <CardDescription>
+                Check back soon for the first note.
+              </CardDescription>
+            </CardHeader>
+          </Card>
+        )}
       </section>
-    </>
+      <div className="home-signoff">
+        <span>Keep asking good questions.</span>
+        <span>V · {content.year}</span>
+      </div>
+    </div>
   );
 }

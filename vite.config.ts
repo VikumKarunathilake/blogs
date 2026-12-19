@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
+import tailwindcss from "@tailwindcss/vite";
 
 const base = process.env.VITE_BASE_PATH ?? "/blogs/";
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
@@ -40,10 +41,15 @@ function refreshMarkdownContent(): Plugin {
 
 export default defineConfig({
   base,
+  resolve: {
+    alias: {
+      "@": path.join(projectRoot, "src"),
+    },
+  },
   define: {
     __SITE_BASE_URL__: JSON.stringify(base),
   },
-  plugins: [react(), refreshMarkdownContent()],
+  plugins: [react(), refreshMarkdownContent(), tailwindcss()],
   build: {
     outDir: "dist",
     emptyOutDir: true,

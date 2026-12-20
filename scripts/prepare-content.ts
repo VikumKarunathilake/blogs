@@ -20,6 +20,10 @@ const markdown = new MarkdownIt({
   },
 });
 
+markdown.renderer.rules.table_open = () =>
+  '<div class="table-scroll" role="region" aria-label="Scrollable table" tabindex="0"><table>';
+markdown.renderer.rules.table_close = () => "</table></div>";
+
 function requiredString(
   value: unknown,
   fieldName: string,

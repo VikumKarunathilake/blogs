@@ -1,6 +1,4 @@
 node_modules/
 dist/
 src/generated/
-.serena
-.agents
-skills-lock.json
+.serenafix

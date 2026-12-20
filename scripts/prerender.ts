@@ -141,7 +141,13 @@ function pageHtml(
     `    <meta name="twitter:card" content="summary" />`,
     `    <meta name="twitter:title" content="${title}" />`,
     `    <meta name="twitter:description" content="${description}" />`,
-    structuredDataScript(pathname, canonicalUrl, rawTitle, rawDescription, post),
+    structuredDataScript(
+      pathname,
+      canonicalUrl,
+      rawTitle,
+      rawDescription,
+      post,
+    ),
     analyticsHeadSnippet(gaId),
   ]
     .filter(Boolean)

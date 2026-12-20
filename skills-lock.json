@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "skills": {
+    "blog-factcheck": {
+      "source": "agricidaniel/claude-blog",
+      "sourceType": "github",
+      "skillPath": "skills/blog-factcheck/SKILL.md",
+      "computedHash": "6de4a7fdd56192408c503427eb86d611ae70465478c2a7cd497b06d32c561940"
+    },
+    "blog-seo-check": {
+      "source": "agricidaniel/claude-blog",
+      "sourceType": "github",
+      "skillPath": "skills/blog-seo-check/SKILL.md",
+      "computedHash": "cade683a08d99fa203561c17b608aedaaaa04de15efb25ff2fe72d3f44e8448d"
+    },
+    "humanizer": {
+      "source": "blader/humanizer",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "1e9928b15234abf67b9608c4f12b6cc7ed2490fd6cafd9abaf8121760bc2832f"
+    },
+    "shadcn": {
+      "source": "shadcn/ui",
+      "sourceType": "github",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "computedHash": "742481d62381890735c6bd59b144bc14c265ed8245f23a6ce84d990fb367087c"
+    }
+  }
+}

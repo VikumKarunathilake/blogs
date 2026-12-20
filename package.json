@@ -4,8 +4,8 @@
   "scripts": {
     "prepare:content": "node scripts/prepare-content.ts",
     "typecheck": "npm run prepare:content && tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
-    "build": "npm run typecheck && vite build && node scripts/prerender.ts",
-    "dev": "npm run prepare:content && vite",
+    "build": "node init && npm run typecheck && vite build && node scripts/prerender.ts",
+    "dev": "node init && npm run prepare:content && vite",
     "preview": "vite preview"
   },
   "devDependencies": {
@@ -27,6 +27,7 @@
     "highlight.js": "^11.13.0",
     "lucide-react": "^1.94.0",
     "markdown-it": "^15.1.0",
+    "node-fetch": "^3.3.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "shadcn": "^4.24.1",
